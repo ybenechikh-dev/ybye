@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youssef Ben Echikh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Outfit',sans-serif;
+    background:#020617;
+    color:#E4E7FF;
+    overflow-x:hidden;
+    cursor:none;
+}
+
+/* ===== BACKGROUND ===== */
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:radial-gradient(circle at center,#1e3a8a,#020617 70%);
+}
+
+/* ===== GEOMETRIC ===== */
+.shape{
+    position:absolute;
+    border:1.5px solid rgba(8, 79, 130, 0.374);
+    background:rgba(29,151,241,0.05);
+    transform:rotate(45deg);
+    opacity:0.9;
+    box-shadow:0 0 25px rgba(29,151,241,0.25);
+    backdrop-filter:blur(3px);
+}
+
+.s1{width:180px;height:180px;top:10%;left:5%;}
+.s2{width:120px;height:120px;top:65%;left:10%;}
+.s3{width:150px;height:150px;top:30%;right:8%;}
+.s4{width:200px;height:200px;bottom:10%;right:5%;}
+.s5{width:100px;height:100px;bottom:25%;left:40%;}
+.s6{width:130px;height:130px;top:15%;left:60%;}
+
+/* stars */
+.bg-stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+.bg-stars span{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.7;
+    animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+/* ===== NAVBAR ===== */
+.nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:85%;
+    max-width:1000px;
+    display:flex;
+    justify-content:space-between;
+    padding:14px 30px;
+    background:rgba(15,8,108,0.9);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Orbitron';
+    color:#f4a700;
+}
+
+.links{display:flex;gap:30px;}
+
+.links a{
+    color:#E4E7FF;
+    text-decoration:none;
+    position:relative;
+}
+
+.links a::after{
+    content:"";
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:0;
+    height:2px;
+    background:#64befe;
+    transition:0.3s;
+}
+.links a:hover::after{width:100%;}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero h1{
+    font-family:'Orbitron';
+    font-size:3rem;
+    color:white;
+}
+
+.hero p{
+    margin-top:10px;
+    color:#4de4ffd6;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    bottom:20%;
+    width:200px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#1D97F1,transparent);
+    animation:lineMove 3s infinite;
+}
+
+@keyframes lineMove{
+    0%{opacity:0;transform:scaleX(0);}
+    50%{opacity:1;transform:scaleX(1);}
+    100%{opacity:0;transform:scaleX(0);}
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:100px 20px;
+    text-align:center;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.container h2{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:15px;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+    background:rgba(29,151,241,0.1);
+}
+
+/* ===== PROJECT ===== */
+.project{
+    text-align:center;
+    cursor:pointer;
+}
+
+.project img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+.project img:hover{
+    transform:scale(1.05);
+}
+
+.hidden-text{
+    display:none;
+    margin-top:10px;
+    color:#4de4ff;
+}
+
+/* ===== POPUP ===== */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:9999;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+}
+
+.modal-content{
+  display:block;
+  margin:auto;
+  max-width:80%;
+  margin-top:5%;
+  border-radius:10px;
+}
+
+.close{
+  position:absolute;
+  top:30px;
+  right:50px;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* ===== CONTACT ===== */
+.contact a{
+    display:block;
+    margin:30px 0;
+    color:#f1c31d;
+    text-decoration:none;
+}
+
+/* ===== CURSOR ===== */
+.cursor{
+    position:fixed;
+    width:35px;
+    height:35px;
+    border:2px solid #1dbff1;
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+}
+.cursor-dot{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:#1D97F1;
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+}
+
+.star{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:rgb(219,222,222);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:999;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:80px;
+    font-family:'Orbitron';
+}
+
+footer h1{
+    font-size:10rem;
+    background:linear-gradient(90deg,#b8d9ff,#0f3dd2);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="bg">
+<div class="shape s1"></div>
+<div class="shape s2"></div>
+<div class="shape s3"></div>
+<div class="shape s4"></div>
+<div class="shape s5"></div>
+<div class="shape s6"></div>
+</div>
+
+<div class="bg-stars" id="bgStars"></div>
+
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<nav class="nav">
+<div class="logo">YB</div>
+<div class="links">
+<a href="#about">À propos</a>
+<a href="#skills">Compétences</a>
+<a href="#education">Formation</a>
+<a href="#projects">Projets</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>Youssef Ben Echikh</h1>
+<p>Infographic Designer</p>
+</section>
+
+<section id="about">
+<div class="container">
+<h2>À propos</h2>
+<p>Je suis graphiste spécialisé en identité visuelle
+    Je crée des designs modernes et percutants qui valorisent l'identité de marque et renforcent sa présence visuelle. Mon travail repose sur une stratégie alliant créativité et esthétique pour concevoir des images à la fois belles et modernes. Chaque projet est conçu pour capter l'attention et transmettre un message clair.</p>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<h2>Compétences</h2>
+<div class="grid">
+<div class="card">Adobe Photoshop</div>
+<div class="card">Adobe Illustrator</div>
+</div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+<h2>Formation</h2>
+<div class="card">ISTA NTIC Rabat 2024 - 2026</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<h2>Projets</h2>
+<div class="grid">
+
+<div class="project" onclick="openImage(this); toggleText(this);">
+<img src="file:///C:/Users/youss/OneDrive/Desktop/porsche.png">
+<p class="hidden-text">Affiche de Voiture</p>
+</div>
+
+<div class="project" onclick="openImage(this); toggleText(this);">
+<img src="file:///C:/Users/youss/OneDrive/Desktop/environment.png">
+<p class="hidden-text">Affiche Environnement</p>
+</div>
+
+<div class="project" onclick="openImage(this); toggleText(this);">
+<img src="file:///C:/Users/youss/OneDrive/Desktop/travel.png">
+<p class="hidden-text">Carte de visite avec QR code</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="container">
+<h2>Contact</h2>
+<a href="mailto:ybenechikh@gmail.com">Email</a>
+<a href="tel:+212688570795">Téléphone</a>
+<a href="https://www.instagram.com/youssef_ben_echikh/" target="_blank">Instagram</a>
+</div>
+</section>
+
+<footer>
+<h1>Merci</h1>
+</footer>
+
+<!-- POPUP -->
+
+<div id="imageModal" class="modal">
+<span class="close">&times;</span>
+<img class="modal-content" id="modalImg">
+</div>
+
+<script>
+
+/* stars */
+const bgStars=document.getElementById("bgStars");
+for(let i=0;i<120;i++){
+let s=document.createElement("span");
+s.style.top=Math.random()*100+"%";
+s.style.left=Math.random()*100+"%";
+bgStars.appendChild(s);
+}
+
+/* cursor */
+const cursor=document.querySelector('.cursor');
+const dot=document.querySelector('.cursor-dot');
+
+document.addEventListener('mousemove',e=>{
+cursor.style.left=e.clientX+'px';
+cursor.style.top=e.clientY+'px';
+dot.style.left=e.clientX+'px';
+dot.style.top=e.clientY+'px';
+
+let star=document.createElement('div');
+star.className='star';
+star.style.left=e.clientX+'px';
+star.style.top=e.clientY+'px';
+document.body.appendChild(star);
+setTimeout(()=>star.remove(),400);
+});
+
+/* parallax */
+const shapes=document.querySelectorAll('.shape');
+document.addEventListener('mousemove',e=>{
+let x=e.clientX;
+let y=e.clientY;
+
+shapes.forEach((s,i)=>{
+let speed=(i+1)/100;
+s.style.transform=`translate(${(x-500)*speed}px, ${(y-500)*speed}px) rotate(45deg)`;
+});
+});
+
+/* text */
+function toggleText(el){
+const text=el.querySelector(".hidden-text");
+text.style.display = text.style.display==="block" ? "none" : "block";
+}
+
+/* popup */
+function openImage(el){
+const img=el.querySelector("img");
+document.getElementById("imageModal").style.display="block";
+document.getElementById("modalImg").src=img.src;
+}
+
+document.querySelector(".close").onclick=function(){
+document.getElementById("imageModal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
